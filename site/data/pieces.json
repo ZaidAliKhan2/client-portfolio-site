@@ -1,0 +1,339 @@
+{
+  "categories": {
+    "dupattas": {
+      "enabled": true,
+      "label": "Dupattas"
+    },
+    "suits": {
+      "enabled": true,
+      "label": "Suits"
+    },
+    "bags-paintings": {
+      "enabled": true,
+      "label": "Bags and Paintings"
+    }
+  },
+  "pieces": [
+    {
+      "slug": "gold-script-maroon",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_21__1_.jpeg",
+      "category": "dupattas",
+      "title": "Gold script on maroon",
+      "tags": [
+        "bridal",
+        "calligraphy"
+      ],
+      "alt": "Pearl-dotted maroon organza, gold Urdu lettering and a dangling beaded border.",
+      "focus": "50% 40%",
+      "show": "gallery"
+    },
+    {
+      "slug": "bridal-red-script",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_20.jpeg",
+      "category": "dupattas",
+      "title": "Bridal red organza",
+      "tags": [
+        "bridal",
+        "floral",
+        "calligraphy"
+      ],
+      "alt": "Gold Urdu script beneath gold-outlined maroon flowers on deep red organza.",
+      "focus": "50% 40%",
+      "show": "gallery"
+    },
+    {
+      "slug": "baat-pakki-blush",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_23__2_.jpeg",
+      "category": "dupattas",
+      "title": "Baat Pakki on blush",
+      "tags": [
+        "baat-pakki",
+        "floral",
+        "calligraphy"
+      ],
+      "alt": "Crimson hibiscus and Baat Pakki lettering on blush organza edged in gold fringe.",
+      "focus": "50% 40%",
+      "show": "gallery"
+    },
+    {
+      "slug": "maroon-blossoms-ivory",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_23.jpeg",
+      "category": "dupattas",
+      "title": "Maroon blossoms on ivory",
+      "tags": [
+        "floral"
+      ],
+      "alt": "Pearls dot maroon blossoms across ivory organza finished with gold fringe.",
+      "focus": "50% 40%",
+      "show": "gallery"
+    },
+    {
+      "slug": "hibiscus-teal-cream",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_22__1_.jpeg",
+      "category": "dupattas",
+      "title": "Hibiscus and teal leaves",
+      "tags": [
+        "floral",
+        "calligraphy"
+      ],
+      "alt": "Maroon hibiscus, teal leaves and fine gold Urdu script across folds of cream organza.",
+      "focus": "50% 40%",
+      "show": "gallery"
+    },
+    {
+      "slug": "painted-roses-ivory",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_21.jpeg",
+      "category": "dupattas",
+      "title": "Painted roses on ivory",
+      "tags": [
+        "floral",
+        "calligraphy"
+      ],
+      "alt": "Small rose clusters and looping gold Urdu script painted on ivory organza.",
+      "focus": "50% 40%",
+      "show": "gallery"
+    },
+    {
+      "slug": "lotus-mangni",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_16.jpeg",
+      "category": "dupattas",
+      "title": "Lotus for mangni",
+      "tags": [
+        "baat-pakki",
+        "floral",
+        "calligraphy"
+      ],
+      "alt": "Gold Urdu script and painted lotus flowers on ivory organza beside a red floral dupatta.",
+      "focus": "50% 40%",
+      "show": "gallery"
+    },
+    {
+      "slug": "red-hibiscus-ivory",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_15.jpeg",
+      "category": "dupattas",
+      "title": "Red hibiscus on ivory",
+      "tags": [
+        "floral",
+        "calligraphy"
+      ],
+      "alt": "Red hibiscus and gold calligraphy along the gold-fringed edge of ivory organza.",
+      "focus": "50% 40%",
+      "show": "gallery"
+    },
+    {
+      "slug": "gold-script-blush",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_24.jpeg",
+      "category": "dupattas",
+      "title": "Gold script on blush",
+      "tags": [
+        "baat-pakki",
+        "calligraphy"
+      ],
+      "alt": "Gold Baat Pakki calligraphy, small pearls and gold fringe on blush organza.",
+      "focus": "50% 40%",
+      "show": "section"
+    },
+    {
+      "slug": "rose-suit",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_23__1_.jpeg",
+      "category": "suits",
+      "title": "Ivory rose suit",
+      "tags": [
+        "floral"
+      ],
+      "alt": "Ivory suit with painted roses, crystal cuffs and a gold-fringed organza dupatta.",
+      "focus": "50% 40%",
+      "show": "gallery"
+    },
+    {
+      "slug": "rose-suit-details",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_24__1_.jpeg",
+      "category": "suits",
+      "title": "Details of the rose suit",
+      "tags": [
+        "floral"
+      ],
+      "alt": "Six views of the rose-painted suit showing the cuffs, dupatta fringe, hem and matching shoes.",
+      "focus": "50% 0%",
+      "show": "gallery"
+    },
+    {
+      "slug": "sharara-set",
+      "file": "WhatsApp_Image_2026-12-01_at_01_16_24__2_.jpeg",
+      "category": "suits",
+      "title": "White floral sharara",
+      "tags": [
+        "floral"
+      ],
+      "alt": "Four views of a white sharara set with a painted floral dupatta.",
+      "focus": "50% 40%",
+      "show": "off",
+      "holdReason": "Hold until Savera confirms this piece is her work."
+    },
+    {
+      "slug": "bag-kite-tote",
+      "file": "1796094561323_image.png",
+      "category": "bags-paintings",
+      "title": "Kites in the rain",
+      "tags": [
+        "bag"
+      ],
+      "alt": "White tote painted with boys flying kites over green grass beneath blue rain streaks.",
+      "focus": "50% 40%",
+      "show": "gallery",
+      "crop": {
+        "left": 0,
+        "top": 256,
+        "width": 591,
+        "height": 784
+      }
+    },
+    {
+      "slug": "painting-peacock",
+      "file": "1796094536774_image.png",
+      "category": "bags-paintings",
+      "title": "Peacock on a branch",
+      "tags": [
+        "painting"
+      ],
+      "alt": "Blue peacock on a branch against an abstract background of orange, green and blue.",
+      "focus": "50% 40%",
+      "show": "gallery",
+      "crop": {
+        "left": 32,
+        "top": 293,
+        "width": 524,
+        "height": 659
+      }
+    },
+    {
+      "slug": "bag-denim-tv",
+      "file": "1796094573579_image.png",
+      "category": "bags-paintings",
+      "title": "Television on denim",
+      "tags": [
+        "bag"
+      ],
+      "alt": "Denim tote painted with a suited figure whose television head shows cartoon characters.",
+      "focus": "50% 40%",
+      "show": "gallery",
+      "crop": {
+        "left": 0,
+        "top": 250,
+        "width": 591,
+        "height": 780
+      }
+    },
+    {
+      "slug": "painting-flamingo",
+      "file": "1796094556463_image.png",
+      "category": "bags-paintings",
+      "title": "Flamingo in pink",
+      "tags": [
+        "painting"
+      ],
+      "alt": "Pink flamingo painted on a hanging fabric banner.",
+      "focus": "50% 40%",
+      "show": "gallery",
+      "crop": {
+        "left": 32,
+        "top": 293,
+        "width": 524,
+        "height": 659
+      }
+    },
+    {
+      "slug": "bag-denim-cartoons",
+      "file": "1796094577599_image.png",
+      "category": "bags-paintings",
+      "title": "Cartoons on denim",
+      "tags": [
+        "bag"
+      ],
+      "alt": "Denim tote painted with cartoon characters.",
+      "focus": "50% 40%",
+      "show": "off",
+      "holdReason": "The cartoon-character tote photograph was missing from the attachments.",
+      "crop": {
+        "left": 0,
+        "top": 250,
+        "width": 591,
+        "height": 780
+      }
+    },
+    {
+      "slug": "painting-plate",
+      "file": "1796094552428_image.png",
+      "category": "bags-paintings",
+      "title": "Bird on a ceramic plate",
+      "tags": [
+        "painting"
+      ],
+      "alt": "Painted ceramic plate with a green bird perched on a blossoming branch.",
+      "focus": "50% 40%",
+      "show": "gallery",
+      "crop": {
+        "left": 32,
+        "top": 293,
+        "width": 524,
+        "height": 659
+      }
+    },
+    {
+      "slug": "painting-tree-sea",
+      "file": "1796094547741_image.png",
+      "category": "bags-paintings",
+      "title": "Tree by the sea",
+      "tags": [
+        "painting"
+      ],
+      "alt": "A tree on a dark headland above a blue sea at night.",
+      "focus": "50% 40%",
+      "show": "gallery",
+      "crop": {
+        "left": 32,
+        "top": 293,
+        "width": 524,
+        "height": 659
+      }
+    },
+    {
+      "slug": "painting-candle",
+      "file": "1796094542365_image.png",
+      "category": "bags-paintings",
+      "title": "Candlelight",
+      "tags": [
+        "painting"
+      ],
+      "alt": "Red candle painting against soft points of light.",
+      "focus": "50% 40%",
+      "show": "off",
+      "holdReason": "Hidden from the portfolio.",
+      "crop": {
+        "left": 32,
+        "top": 293,
+        "width": 524,
+        "height": 659
+      }
+    },
+    {
+      "slug": "bag-kite-back",
+      "file": "1796094566073_image.png",
+      "category": "bags-paintings",
+      "title": "Reverse of the kite tote",
+      "tags": [
+        "bag"
+      ],
+      "alt": "The back of the kite tote with painted grass and rain streaks.",
+      "focus": "50% 40%",
+      "show": "off",
+      "holdReason": "Back view of the kite tote, held out of the portfolio.",
+      "crop": {
+        "left": 0,
+        "top": 256,
+        "width": 591,
+        "height": 784
+      }
+    }
+  ]
+}
