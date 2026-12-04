@@ -27,7 +27,7 @@ h3 { font-size: 1.85rem; line-height: 1.12; letter-spacing: -.03em }
 img { display: block; max-width: 100% }
 .wrap { width: min(89.5%, 1450px); margin-inline: auto }
 .section, .collection { padding-block: clamp(3.6rem,7vw,7.2rem) }
-section[id] { scroll-margin-top: 6rem }
+[id] { scroll-margin-top: 6rem }
 .skip { position: fixed; top: -10rem; z-index: 20; background: var(--paper); padding: 1rem }
 .skip:focus { top: 0 }
 header { position: sticky; top: 0; z-index: 4; background: var(--paper); border-bottom: 1px solid var(--line) }
@@ -43,7 +43,7 @@ header { position: sticky; top: 0; z-index: 4; background: var(--paper); border-
 .button { min-height: 46px; padding: .7rem 1.05rem; border: 1px solid var(--wine); background: var(--wine); color: var(--paper); text-decoration: none; font-size: .94rem; font-weight: 500 }
 .button:hover { text-decoration: underline }
 .button.outline { background: transparent; color: var(--wine) }
-.header-tools .button { min-height: 40px }
+.header-tools .button { min-height: 44px; flex-shrink: 0 }
 .text-link { font-size: 1rem; justify-content: flex-start }
 dialog { border: 0; padding: 0 }
 dialog::backdrop { background: var(--wine) }
@@ -51,7 +51,7 @@ dialog::backdrop { background: var(--wine) }
 #menu { background: var(--paper); color: var(--ink); padding: 1rem 6% }
 #menu nav { display: grid; margin-top: 2rem }
 #menu nav a { font: 2.35rem var(--serif); padding: .55rem 0; border-bottom: 1px solid var(--line); text-decoration: none }
-.hero { display: grid; gap: 1.75rem; padding-block: 1.55rem 2.5rem }
+.hero { display: grid; gap: 1.4rem; padding-block: 1.35rem 2.5rem }
 .eyebrow { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem }
 .rule { width: 36px; height: 1px; background: var(--gold) }
 .intro { margin: 1.25rem 0 1.6rem; max-width: 48ch }
@@ -60,26 +60,26 @@ dialog::backdrop { background: var(--wine) }
 .hero-art img { position: absolute; object-fit: cover }
 .hero-main { left: 0; top: 0; width: 67%; height: 94%; object-position: 48% 63% }
 .hero-detail { right: 0; bottom: 0; width: 37%; height: 52%; border: 5px solid var(--paper); border-right: 0; object-position: 50% 65% }
-.plate { position: absolute; inset: 5% 3% 11% 8%; background: var(--wine); color: var(--gold); display: flex; align-items: flex-end; flex-direction: column; padding: 4% 3% }
-.plate-line { width: 20%; height: 1px; background: var(--gold); opacity: .7 }
-[lang=ur] { font: 400 clamp(1.8rem,4vw,4rem)/2.3 'Noto Nastaliq Urdu', serif }
-.facts { border-block: 1px solid var(--line); background: var(--deep) }
-.facts .wrap { display: flex; flex-wrap: wrap; justify-content: space-around; padding-block: .75rem; gap: .3rem }
-.facts span { text-align: center; font-size: .91rem }
-.facts span + span { border-left: 1px solid var(--gold); padding-left: .8rem }
-@media(max-width: 650px) { .facts .wrap { display: grid; gap: 0 } .facts span { padding: .45rem } .facts span + span { border-left: 0; border-top: 1px solid var(--line) } }
-.collection + .collection, #faq { border-top: 1px solid var(--line) }
+.hero-floral { top: 5%; right: 3%; width: 34%; height: 55%; object-position: 70% 58% }
+.work-nav { border-block: 1px solid var(--line); background: var(--deep) }
+.work-nav .wrap { display: flex; align-items: center; flex-wrap: wrap; column-gap: clamp(1.25rem,4vw,3rem); padding-block: .3rem }
+.work-nav a { display: inline-flex; min-height: 44px; align-items: center; color: var(--wine); font-size: .94rem; font-weight: 600 }
+.collection + .collection, #faq, #process, #about { border-top: 1px solid var(--line) }
 .collection-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .75rem }
 .collection-head p { max-width: 37ch }
 .chips { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: 1.25rem }
-.chips button, .more { border: 1px solid var(--line); padding: .45rem .8rem; font-size: .88rem }
+.chips button { border: 1px solid var(--line); padding: .45rem .8rem; min-height: 44px; font-size: .88rem }
 .chips [aria-pressed=true] { background: var(--wine); color: var(--paper); border-color: var(--wine) }
-.gallery { display: grid; gap: 1.35rem .85rem; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 1.6rem; align-items: start }
+.gallery { display: grid; gap: 1.55rem .85rem; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 1.6rem; align-items: start }
 .tile { text-align: left; padding: 0; width: 100% }
-.tile .frame { display: block; aspect-ratio: 4/5; overflow: hidden; background: var(--deep) }
+.tile .frame { display: block; position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--deep) }
 .tile img, .details-grid img, .steps img, .steps video { width: 100%; height: 100%; object-fit: cover }
 .tile .caption { display: block; font: 500 clamp(1.2rem,2vw,1.7rem)/1.12 var(--serif); padding-top: .6rem }
-.more { margin-top: 1.5rem }
+.view-count { position: absolute; bottom: .5rem; right: .5rem; background: var(--paper); color: var(--wine); padding: .18rem .5rem; font-size: .78rem; font-weight: 600 }
+.tile .print-frame { display: grid; grid-template-columns: minmax(0,.34fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr); aspect-ratio: 1; gap: .4rem; padding: .4rem; border: 1px solid var(--line) }
+.print-frame img { min-height: 0 }
+.print-frame img:first-child { object-fit: contain; object-position: center !important }
+#references .frame img { object-fit: contain }
 .dark, footer, #viewer { background: var(--wine); color: var(--paper) }
 .dark .eyebrow { color: var(--paper) }
 .measure { max-width: 57ch; margin: 1rem 0 2rem }
@@ -88,11 +88,9 @@ dialog::backdrop { background: var(--wine) }
 figcaption, .steps li { border-top: 1px solid var(--gold); padding-top: .6rem }
 figcaption { margin-top: .65rem; font-size: .94rem }
 .light { background: var(--paper); border-color: var(--paper); color: var(--wine) }
-.steps { list-style: none; padding: 0; grid-template-columns: repeat(2,minmax(0,1fr)); counter-reset: step }
-.steps li { counter-increment: step }
+.steps { list-style: none; padding: 0; grid-template-columns: repeat(2,minmax(0,1fr)) }
 .steps .step-photo { aspect-ratio: 1.2; overflow: hidden; margin-bottom: .75rem }
 .steps h3 { font-size: clamp(1.28rem,2.3vw,2.1rem) }
-.steps h3::before { content: counter(step, decimal-leading-zero) ' / '; font: .8rem var(--sans) }
 .deep { background: var(--deep) }
 .split, .about { display: grid; gap: 2rem }
 .order-steps { padding-left: 1.4rem; margin: 1.75rem 0 0 }
@@ -107,7 +105,7 @@ form p { margin: 1rem 0; font-size: .96rem }
 .alternate { flex-wrap: wrap; margin: 1.1rem 0 0; align-items: start }
 .alternate small { display: block }
 .about { align-items: center }
-.atelier-logo { width: min(76vw, 360px); height: auto; justify-self: center }
+.atelier-photo { width: min(100%, 420px); height: auto; aspect-ratio: 4/5; object-fit: cover; justify-self: center }
 .payment-marks { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: .75rem }
 .payment-mark { color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
   height: 42px; min-width: 75px; padding: 5px 9px; background: #fff; border: 1px solid var(--line) }
@@ -125,29 +123,47 @@ footer nav, footer .text-link { display: flex; width: fit-content }
 footer nav { flex-direction: column }
 footer a { text-decoration: none }
 footer a:hover { text-decoration: underline }
-.footer-mark { text-align: center; font-size: min(19vw,310px); line-height: .8; overflow: hidden; letter-spacing: -.065em; padding-top: .18em; margin-top: 2.5rem; border-top: 1px solid var(--gold) }
+.footer-mark { text-align: center; font-size: min(17.5vw,280px); line-height: 1.04; overflow: hidden; letter-spacing: -.065em; padding-top: .07em; margin-top: 2.5rem; border-top: 1px solid var(--gold) }
 .colophon { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; border-top: 1px solid var(--gold); padding-top: 1rem; font-size: .88rem }
 .mobile-bar { position: fixed; bottom: 0; inset-inline: 0; background: var(--paper); padding: .45rem 5% max(.45rem,env(safe-area-inset-bottom)); border-top: 1px solid var(--line); z-index: 3 }
 .mobile-bar .button { width: 100% }
 .viewer-content { width: min(94%,1050px); margin: auto; min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding: .65rem 0 1rem }
 .viewer-toolbar, .viewer-caption { flex-wrap: wrap }
 .stage { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: .4rem; margin: .5rem 0 }
-#full-image img { width: 100%; height: min(65dvh,800px); object-fit: contain; touch-action: pan-y }
+.stage.single-image { grid-template-columns: minmax(0,1fr) }
+#full-image img { width: 100%; height: min(54dvh,800px); object-fit: contain; touch-action: pan-y pinch-zoom }
+.single-image #full-image img { height: min(67dvh,850px) }
 #prev svg { transform: rotate(180deg) }
+.viewer-thumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: .55rem; margin: .4rem 0 1rem }
+.viewer-thumb { width: clamp(48px, 13vw, 68px); aspect-ratio: 1; padding: 3px; border: 1px solid transparent }
+.viewer-thumb[aria-current=true] { border-color: var(--paper) }
+.viewer-thumb img { width: 100%; height: 100%; object-fit: cover }
 .viewer-caption { border-top: 1px solid var(--gold); padding-top: 1rem }
 .viewer-caption h2 { font-size: clamp(1.6rem,3.5vw,3rem) }
+.viewer-caption p { max-width: 54ch; margin-top: .3rem; font-size: .95rem }
+.viewer-caption p:empty { display: none }
+.viewer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem }
+.viewer-actions .text-link { min-height: 44px }
+@media(max-width: 400px) {
+  .header-inner { gap: .35rem; min-height: 64px }
+  .header-inner .brand { font-size: clamp(1.65rem, 8.2vw, 2rem) }
+  .header-tools { gap: .15rem }
+  .header-tools .button { padding-inline: .55rem }
+  .hero .actions { gap: .5rem }
+  .hero .actions .button { padding-inline: .6rem; font-size: .87rem }
+}
+@media(max-width: 350px) {
+  .hero-art { aspect-ratio: 1.55 }
+  .hero h1 { font-size: 2.65rem }
+  .hero .intro { margin-block: 1rem 1.25rem; font-size: 1rem }
+  .hero .actions .button { padding-inline: .5rem; font-size: .82rem }
+}
 @media(min-width: 650px) {
   .fields,.about { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .full { grid-column: 1/-1 }
   .details-grid { grid-template-columns: 1.15fr .86fr 1fr }
   .steps,.footer-grid { grid-template-columns: repeat(4,minmax(0,1fr)) }
-  .gallery { grid-template-columns: repeat(12,minmax(0,1fr)); gap: 2.4rem 1.5rem }
-  /* Each group fills twelve columns. The final row distributes its remaining tiles. */
-  .tile { grid-column: span 4 }
-  .tile:nth-child(3n + 1) { grid-column: span 5 }
-  .tile:nth-child(3n + 2) { grid-column: span 3 }
-  .tile:nth-child(3n + 2):last-child { grid-column: span 7 }
-  .tile:nth-child(3n + 1):last-child { grid-column: span 12; max-width: 36rem }
+  .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.25rem 1.5rem }
 }
 @media(min-width: 960px) {
   .header-inner { min-height: 86px }
@@ -162,17 +178,16 @@ footer a:hover { text-decoration: underline }
   .hero-copy { grid-column: 1; grid-row: 1 }
   .hero-main { width: 71%; height: 92% }
   .hero-detail { width: 39%; height: 43%; border-width: 7px }
-  .plate { inset: 7% 2% 9% 8%; padding: 4% 2% }
-  .facts .wrap { padding-block: 1.05rem }
-  .facts span { flex: 1 }
+  .hero-floral { top: 7%; right: 2%; width: 32%; height: 56% }
   .split { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 9% }
   .about { gap: 8% }
   .final-cta { display: flex; align-items: center; justify-content: space-between; gap: 2rem }
   .final-cta .actions { margin: 0 }
 }
 @media(prefers-reduced-motion: no-preference) {
-  .reveal { animation: reveal .35s ease-out both }
-  @keyframes reveal { from { opacity: 0; transform: translateY(7px) } to { opacity: 1; transform: translateY(0) } }
-  .tile img { transition: transform 6s ease }
-  @media(hover: hover) { .tile:hover img { transform: scale(1.04) } }
+  html { scroll-behavior: smooth }
+  @media(hover: hover) {
+    .tile img { transition: transform .3s ease }
+    .tile:hover .frame:not(.print-frame) img { transform: scale(1.025) }
+  }
 }

@@ -8,15 +8,23 @@
       "enabled": true,
       "label": "Suits"
     },
+    "digital-prints": {
+      "enabled": true,
+      "label": "Digital Print Designs"
+    },
     "bags-paintings": {
       "enabled": true,
       "label": "Bags and Paintings"
+    },
+    "references": {
+      "enabled": true,
+      "label": "Design References"
     }
   },
   "pieces": [
     {
       "slug": "gold-script-maroon",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_21__1_.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.21 (1).jpeg",
       "category": "dupattas",
       "title": "Gold script on maroon",
       "tags": [
@@ -29,7 +37,7 @@
     },
     {
       "slug": "bridal-red-script",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_20.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.20.jpeg",
       "category": "dupattas",
       "title": "Bridal red organza",
       "tags": [
@@ -39,11 +47,29 @@
       ],
       "alt": "Gold Urdu script beneath gold-outlined maroon flowers on deep red organza.",
       "focus": "50% 40%",
-      "show": "gallery"
+      "show": "gallery",
+      "project": "bridal-red-script",
+      "projectTitle": "Bridal red organza",
+      "projectNote": "Dark flowers frame gold Urdu lettering on this red organza dupatta. The two views show how the border follows the drape."
+    },
+    {
+      "slug": "bridal-red-drape",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.20 (1).jpeg",
+      "show": "gallery",
+      "category": "dupattas",
+      "title": "Bridal red, alternate drape",
+      "alt": "Red organza laid out in folds with dark flowers, gold calligraphy and a gold border.",
+      "tags": [
+        "bridal",
+        "floral",
+        "calligraphy"
+      ],
+      "focus": "50% 50%",
+      "project": "bridal-red-script"
     },
     {
       "slug": "baat-pakki-blush",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_23__2_.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.23 (2).jpeg",
       "category": "dupattas",
       "title": "Baat Pakki on blush",
       "tags": [
@@ -57,7 +83,7 @@
     },
     {
       "slug": "maroon-blossoms-ivory",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_23.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.23.jpeg",
       "category": "dupattas",
       "title": "Maroon blossoms on ivory",
       "tags": [
@@ -69,7 +95,7 @@
     },
     {
       "slug": "hibiscus-teal-cream",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_22__1_.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.22 (1).jpeg",
       "category": "dupattas",
       "title": "Hibiscus and teal leaves",
       "tags": [
@@ -82,7 +108,7 @@
     },
     {
       "slug": "painted-roses-ivory",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_21.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.21.jpeg",
       "category": "dupattas",
       "title": "Painted roses on ivory",
       "tags": [
@@ -95,7 +121,7 @@
     },
     {
       "slug": "lotus-mangni",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_16.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.16.jpeg",
       "category": "dupattas",
       "title": "Lotus for mangni",
       "tags": [
@@ -109,7 +135,7 @@
     },
     {
       "slug": "red-hibiscus-ivory",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_15.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.15.jpeg",
       "category": "dupattas",
       "title": "Red hibiscus on ivory",
       "tags": [
@@ -121,8 +147,68 @@
       "show": "gallery"
     },
     {
+      "slug": "red-gold-border",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.17 (2).jpeg",
+      "show": "gallery",
+      "category": "dupattas",
+      "title": "Flowers and gold border",
+      "alt": "Deep red organza with outlined flowers, gold script and a narrow gold edge.",
+      "tags": [
+        "bridal",
+        "floral",
+        "calligraphy"
+      ],
+      "focus": "50% 50%",
+      "project": "red-gold-border",
+      "projectTitle": "Red organza details",
+      "projectNote": "Gold outlining, pearl centres and calligraphy, seen across three close views."
+    },
+    {
+      "slug": "red-script-closeup",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.17 (1).jpeg",
+      "show": "gallery",
+      "category": "dupattas",
+      "title": "Gold script on red",
+      "alt": "Gold Urdu lettering and beaded flowers on sheer red organza.",
+      "tags": [
+        "bridal",
+        "calligraphy"
+      ],
+      "focus": "50% 50%",
+      "project": "red-gold-border"
+    },
+    {
+      "slug": "red-pearl-motif",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.17.jpeg",
+      "show": "gallery",
+      "category": "dupattas",
+      "title": "Pearl flower detail",
+      "alt": "Folded red organza with a large outlined flower, pearls and gold lettering.",
+      "tags": [
+        "bridal",
+        "floral",
+        "calligraphy"
+      ],
+      "focus": "50% 50%",
+      "project": "red-gold-border"
+    },
+    {
+      "slug": "baat-pakki-fuchsia",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.21 (2).jpeg",
+      "show": "gallery",
+      "category": "dupattas",
+      "title": "Baat Pakki on fuchsia",
+      "alt": "Fuchsia organza with pale Urdu lettering and outlined floral motifs.",
+      "tags": [
+        "baat-pakki",
+        "floral",
+        "calligraphy"
+      ],
+      "focus": "50% 50%"
+    },
+    {
       "slug": "gold-script-blush",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_24.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.24.jpeg",
       "category": "dupattas",
       "title": "Gold script on blush",
       "tags": [
@@ -131,11 +217,63 @@
       ],
       "alt": "Gold Baat Pakki calligraphy, small pearls and gold fringe on blush organza.",
       "focus": "50% 40%",
-      "show": "section"
+      "show": "gallery"
+    },
+    {
+      "slug": "hibiscus-ivory-flat",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.22 (2).jpeg",
+      "show": "gallery",
+      "category": "dupattas",
+      "title": "Ivory hibiscus, full layout",
+      "alt": "Light organza spread flat with pink hibiscus motifs and a gold edge.",
+      "tags": [
+        "floral"
+      ],
+      "focus": "50% 50%",
+      "project": "hibiscus-ivory-flat",
+      "projectTitle": "Ivory hibiscus",
+      "projectNote": "A full view of the floral layout and a folded view of the flowers and trim."
+    },
+    {
+      "slug": "hibiscus-folded-detail",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.22.jpeg",
+      "show": "gallery",
+      "category": "dupattas",
+      "title": "Ivory hibiscus, folded detail",
+      "alt": "Folded ivory organza with clustered crimson flowers, pearls and gold trim.",
+      "tags": [
+        "floral"
+      ],
+      "focus": "50% 50%",
+      "project": "hibiscus-ivory-flat"
+    },
+    {
+      "slug": "muted-floral-drape",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.14 (1).jpeg",
+      "show": "gallery",
+      "category": "dupattas",
+      "title": "Muted floral drape",
+      "alt": "Sheer ivory fabric draped over a seat with mauve flowers and dark leaves.",
+      "tags": [
+        "floral"
+      ],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "magenta-rose-organza",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.14.jpeg",
+      "show": "gallery",
+      "category": "dupattas",
+      "title": "Magenta roses",
+      "alt": "Bright pink rose clusters and dark green leaves on folded lavender organza.",
+      "tags": [
+        "floral"
+      ],
+      "focus": "50% 50%"
     },
     {
       "slug": "rose-suit",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_23__1_.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.23 (1).jpeg",
       "category": "suits",
       "title": "Ivory rose suit",
       "tags": [
@@ -143,11 +281,14 @@
       ],
       "alt": "Ivory suit with painted roses, crystal cuffs and a gold-fringed organza dupatta.",
       "focus": "50% 40%",
-      "show": "gallery"
+      "show": "gallery",
+      "project": "rose-suit",
+      "projectTitle": "Ivory rose suit",
+      "projectNote": "Painted roses carry from the suit to the matching organza dupatta. The detail collage shows the cuffs, hem and fringe."
     },
     {
       "slug": "rose-suit-details",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_24__1_.jpeg",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.24 (1).jpeg",
       "category": "suits",
       "title": "Details of the rose suit",
       "tags": [
@@ -155,24 +296,142 @@
       ],
       "alt": "Six views of the rose-painted suit showing the cuffs, dupatta fringe, hem and matching shoes.",
       "focus": "50% 0%",
-      "show": "gallery"
+      "show": "gallery",
+      "project": "rose-suit"
     },
     {
-      "slug": "sharara-set",
-      "file": "WhatsApp_Image_2026-12-01_at_01_16_24__2_.jpeg",
-      "category": "suits",
-      "title": "White floral sharara",
+      "slug": "print-navy-stripes",
+      "file": "WhatsApp Image 2026-11-30 at 01.13.53 (1).jpeg",
+      "show": "gallery",
+      "category": "digital-prints",
+      "title": "Navy and rust stripes",
+      "alt": "Navy dotted panels above a diagonally striped rust and olive panel.",
+      "tags": [],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "print-mustard-floral",
+      "file": "WhatsApp Image 2026-11-30 at 01.13.53 (2).jpeg",
+      "show": "gallery",
+      "category": "digital-prints",
+      "title": "Mustard floral",
+      "alt": "Dense small flowers on navy above mustard panels with floral accents.",
+      "tags": [],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "print-plum-borders",
+      "file": "WhatsApp Image 2026-11-30 at 01.13.53 (3).jpeg",
+      "show": "gallery",
+      "category": "digital-prints",
+      "title": "Plum and terracotta borders",
+      "alt": "Plum dotted panels, horizontal stripes and terracotta framed rectangles.",
+      "tags": [],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "print-berry-borders",
+      "file": "WhatsApp Image 2026-11-30 at 01.13.53 (4).jpeg",
+      "show": "gallery",
+      "category": "digital-prints",
+      "title": "Berry and blush borders",
+      "alt": "Berry pink patterned panels with blush ornamental borders.",
+      "tags": [],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "print-ivory-floral",
+      "file": "WhatsApp Image 2026-11-30 at 01.13.53 (5).jpeg",
+      "show": "gallery",
+      "category": "digital-prints",
+      "title": "Ivory and gold floral",
+      "alt": "Ivory panels with fine dots, pale flowers and gold-toned bands.",
+      "tags": [],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "print-olive-stripes",
+      "file": "WhatsApp Image 2026-11-30 at 01.13.53 (6).jpeg",
+      "show": "gallery",
+      "category": "digital-prints",
+      "title": "Olive stripes and florals",
+      "alt": "Olive and cream striped panels with dark red floral motifs and borders.",
+      "tags": [],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "print-midnight-geometric",
+      "file": "WhatsApp Image 2026-11-30 at 01.13.53 (7).jpeg",
+      "show": "gallery",
+      "category": "digital-prints",
+      "title": "Midnight geometric",
+      "alt": "Dark navy panels with rows of small pale geometric motifs.",
+      "tags": [],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "print-emerald-geometric",
+      "file": "WhatsApp Image 2026-11-30 at 01.13.53 (8).jpeg",
+      "show": "gallery",
+      "category": "digital-prints",
+      "title": "Emerald geometric",
+      "alt": "Emerald panels with checks, borders and fine repeating geometry.",
+      "tags": [],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "print-peach-repeat",
+      "file": "WhatsApp Image 2026-11-30 at 01.13.53.jpeg",
+      "show": "gallery",
+      "category": "digital-prints",
+      "title": "Peach ornamental repeat",
+      "alt": "Peach and coral repeating motifs arranged around an airy neutral panel.",
+      "tags": [],
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "bag-kite-front-detail",
+      "file": "WhatsApp Image 2026-12-01 at 08.00.31.jpeg",
+      "show": "gallery",
+      "category": "bags-paintings",
+      "title": "Kite tote, front close-up",
+      "alt": "A hand holds the tote, showing children flying kites under blue rain streaks.",
       "tags": [
-        "floral"
+        "bag"
       ],
-      "alt": "Four views of a white sharara set with a painted floral dupatta.",
-      "focus": "50% 40%",
-      "show": "off",
-      "holdReason": "Hold until Savera confirms this piece is her work."
+      "focus": "50% 50%",
+      "crop": {
+        "left": 0,
+        "top": 30,
+        "width": 591,
+        "height": 798
+      },
+      "project": "bag-kite-front-detail",
+      "projectTitle": "Kites in the rain",
+      "projectNote": "On the front, children fly kites under painted rain. The reverse carries the rain and foliage around the bag."
+    },
+    {
+      "slug": "bag-kite-back-detail",
+      "file": "WhatsApp Image 2026-12-01 at 08.00.20.jpeg",
+      "show": "gallery",
+      "category": "bags-paintings",
+      "title": "Kite tote, reverse close-up",
+      "alt": "A hand holds the painted tote, showing green foliage and rain on the reverse.",
+      "tags": [
+        "bag"
+      ],
+      "focus": "50% 50%",
+      "crop": {
+        "left": 0,
+        "top": 34,
+        "width": 591,
+        "height": 780
+      },
+      "project": "bag-kite-front-detail"
     },
     {
       "slug": "bag-kite-tote",
-      "file": "1796094561323_image.png",
+      "file": "WhatsApp Image 2026-12-01 at 07.58.14.jpeg",
       "category": "bags-paintings",
       "title": "Kites in the rain",
       "tags": [
@@ -183,32 +442,54 @@
       "show": "gallery",
       "crop": {
         "left": 0,
-        "top": 256,
+        "top": 253,
+        "width": 591,
+        "height": 778
+      },
+      "project": "bag-kite-front-detail"
+    },
+    {
+      "slug": "bag-kite-back",
+      "file": "WhatsApp Image 2026-12-01 at 07.58.14 (1).jpeg",
+      "category": "bags-paintings",
+      "title": "Reverse of the kite tote",
+      "tags": [
+        "bag"
+      ],
+      "alt": "The back of the kite tote with painted grass and rain streaks.",
+      "focus": "50% 40%",
+      "show": "gallery",
+      "holdReason": "Back view of the kite tote, held out of the portfolio.",
+      "crop": {
+        "left": 0,
+        "top": 253,
+        "width": 591,
+        "height": 778
+      },
+      "project": "bag-kite-front-detail"
+    },
+    {
+      "slug": "bag-denim-cartoons",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.36 (1).jpeg",
+      "category": "bags-paintings",
+      "title": "Cartoon motifs on denim",
+      "tags": [
+        "bag"
+      ],
+      "alt": "Dark denim tote painted with colorful cartoon figures.",
+      "focus": "50% 50%",
+      "show": "gallery",
+      "holdReason": "The cartoon-character tote photograph was missing from the attachments.",
+      "crop": {
+        "left": 0,
+        "top": 244,
         "width": 591,
         "height": 784
       }
     },
     {
-      "slug": "painting-peacock",
-      "file": "1796094536774_image.png",
-      "category": "bags-paintings",
-      "title": "Peacock on a branch",
-      "tags": [
-        "painting"
-      ],
-      "alt": "Blue peacock on a branch against an abstract background of orange, green and blue.",
-      "focus": "50% 40%",
-      "show": "gallery",
-      "crop": {
-        "left": 32,
-        "top": 293,
-        "width": 524,
-        "height": 659
-      }
-    },
-    {
       "slug": "bag-denim-tv",
-      "file": "1796094573579_image.png",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.36.jpeg",
       "category": "bags-paintings",
       "title": "Television on denim",
       "tags": [
@@ -219,14 +500,32 @@
       "show": "gallery",
       "crop": {
         "left": 0,
-        "top": 250,
+        "top": 245,
         "width": 591,
-        "height": 780
+        "height": 784
+      }
+    },
+    {
+      "slug": "painting-peacock",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.51.jpeg",
+      "category": "bags-paintings",
+      "title": "Peacock on a branch",
+      "tags": [
+        "painting"
+      ],
+      "alt": "Blue peacock on a branch against an abstract background of orange, green and blue.",
+      "focus": "50% 40%",
+      "show": "gallery",
+      "crop": {
+        "left": 32,
+        "top": 290,
+        "width": 524,
+        "height": 675
       }
     },
     {
       "slug": "painting-flamingo",
-      "file": "1796094556463_image.png",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.51 (4).jpeg",
       "category": "bags-paintings",
       "title": "Flamingo in pink",
       "tags": [
@@ -237,33 +536,14 @@
       "show": "gallery",
       "crop": {
         "left": 32,
-        "top": 293,
+        "top": 290,
         "width": 524,
-        "height": 659
-      }
-    },
-    {
-      "slug": "bag-denim-cartoons",
-      "file": "1796094577599_image.png",
-      "category": "bags-paintings",
-      "title": "Cartoons on denim",
-      "tags": [
-        "bag"
-      ],
-      "alt": "Denim tote painted with cartoon characters.",
-      "focus": "50% 40%",
-      "show": "off",
-      "holdReason": "The cartoon-character tote photograph was missing from the attachments.",
-      "crop": {
-        "left": 0,
-        "top": 250,
-        "width": 591,
-        "height": 780
+        "height": 675
       }
     },
     {
       "slug": "painting-plate",
-      "file": "1796094552428_image.png",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.51 (3).jpeg",
       "category": "bags-paintings",
       "title": "Bird on a ceramic plate",
       "tags": [
@@ -274,14 +554,14 @@
       "show": "gallery",
       "crop": {
         "left": 32,
-        "top": 293,
+        "top": 290,
         "width": 524,
-        "height": 659
+        "height": 675
       }
     },
     {
       "slug": "painting-tree-sea",
-      "file": "1796094547741_image.png",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.51 (2).jpeg",
       "category": "bags-paintings",
       "title": "Tree by the sea",
       "tags": [
@@ -292,47 +572,90 @@
       "show": "gallery",
       "crop": {
         "left": 32,
-        "top": 293,
+        "top": 290,
         "width": 524,
-        "height": 659
+        "height": 675
       }
     },
     {
       "slug": "painting-candle",
-      "file": "1796094542365_image.png",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.51 (1).jpeg",
       "category": "bags-paintings",
-      "title": "Candlelight",
+      "title": "Candle in warm light",
       "tags": [
         "painting"
       ],
-      "alt": "Red candle painting against soft points of light.",
-      "focus": "50% 40%",
-      "show": "off",
+      "alt": "Red candle and warm dots of light painted against a dark background.",
+      "focus": "50% 50%",
+      "show": "gallery",
       "holdReason": "Hidden from the portfolio.",
       "crop": {
         "left": 32,
-        "top": 293,
+        "top": 290,
         "width": 524,
-        "height": 659
+        "height": 675
       }
     },
     {
-      "slug": "bag-kite-back",
-      "file": "1796094566073_image.png",
-      "category": "bags-paintings",
-      "title": "Reverse of the kite tote",
-      "tags": [
-        "bag"
-      ],
-      "alt": "The back of the kite tote with painted grass and rain streaks.",
-      "focus": "50% 40%",
-      "show": "off",
-      "holdReason": "Back view of the kite tote, held out of the portfolio.",
+      "slug": "sharara-set",
+      "file": "WhatsApp Image 2026-12-01 at 01.16.24 (2).jpeg",
+      "category": "references",
+      "title": "Blush floral outfit reference",
+      "tags": [],
+      "alt": "Collage of a styled blush floral outfit shown from several angles.",
+      "focus": "50% 50%",
+      "show": "gallery",
+      "holdReason": "Hold until Savera confirms this piece is her work."
+    },
+    {
+      "slug": "reference-denim-dragon-full",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.36 (2).jpeg",
+      "show": "gallery",
+      "category": "references",
+      "title": "Denim jacket reference, full view",
+      "alt": "Etsy listing reference showing a black denim jacket with a red winged motif.",
+      "tags": [],
+      "focus": "50% 50%",
       "crop": {
-        "left": 0,
-        "top": 256,
-        "width": 591,
-        "height": 784
+        "left": 60,
+        "top": 538,
+        "width": 444,
+        "height": 588
+      },
+      "project": "reference-denim-dragon-full",
+      "projectTitle": "Winged motif denim references"
+    },
+    {
+      "slug": "reference-denim-dragon-detail",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.36 (3).jpeg",
+      "show": "gallery",
+      "category": "references",
+      "title": "Denim jacket reference, motif detail",
+      "alt": "Etsy listing reference showing the red winged motif and pale branching lines in close-up.",
+      "tags": [],
+      "focus": "50% 50%",
+      "crop": {
+        "left": 65,
+        "top": 359,
+        "width": 448,
+        "height": 570
+      },
+      "project": "reference-denim-dragon-full"
+    },
+    {
+      "slug": "reference-denim-comic",
+      "file": "WhatsApp Image 2026-12-01 at 07.59.36 (4).jpeg",
+      "show": "gallery",
+      "category": "references",
+      "title": "Denim jacket reference, comic panels",
+      "alt": "Etsy listing reference showing red and blue comic-book panels painted on a denim jacket.",
+      "tags": [],
+      "focus": "50% 50%",
+      "crop": {
+        "left": 55,
+        "top": 138,
+        "width": 484,
+        "height": 692
       }
     }
   ]

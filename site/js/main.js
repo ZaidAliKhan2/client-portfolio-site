@@ -6,12 +6,13 @@ const content = window.CONTENT;
 const whatsapp = 'https://wa.me/923032094677';
 const tagLabels = {
   'baat-pakki': 'Baat Pakki and Mangni', bridal: 'Bridal', floral: 'Floral',
-  calligraphy: 'Calligraphy', bag: 'Bags', painting: 'Paintings'
+  calligraphy: 'Calligraphy', suits: 'Suits', bag: 'Bags', painting: 'Paintings'
 };
 const intros = {
-  dupattas: 'Gold lettering, painted flowers and pearl details on organza.',
-  suits: 'Hand-painted roses across an ivory suit and its matching dupatta.',
-  'bags-paintings': 'Painted denim, ceramic and canvas from my portfolio.'
+  dupattas: 'Gold lettering, hand-painted flowers and pearl details.',
+  'digital-prints': 'Digital textile layouts with repeating motifs, coordinated borders and colour palettes.',
+  'bags-paintings': 'Painted denim, ceramic and canvas from my portfolio.',
+  references: 'Supplied styling references and examples from Etsy listings.'
 };
 let manifest = {};
 let activePieces = [];
@@ -82,27 +83,20 @@ function fillBusinessDetails() {
 }
 function setupOrder() {
   const form = $('#order-form');
-  const address = form.elements.address;
-  address.addEventListener('input', () => address.setCustomValidity(''));
   const options = Object.keys(content.orderable).filter(key => content.orderable[key]);
   for (const name of [...options, 'Not sure']) form.elements.piece.add(new Option(name, name));
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (!address.value.trim()) {
-      address.setCustomValidity('Enter your delivery address.');
-      address.reportValidity();
-      return;
-    }
     const data = new FormData(form);
-    const labels = { piece: 'Piece', occasion: 'Occasion', text: 'Text on the piece', colours: 'Colours', date: 'Needed by', name: 'Name', address: 'Delivery address' };
+    const labels = { piece: 'Piece', occasion: 'Occasion', text: 'Text on the piece', colours: 'Colours', date: 'Needed by', name: 'Name', city: 'Delivery city' };
     const lines = [];
     for (const [key, label] of Object.entries(labels)) {
       const value = data.get(key).trim();
       if (value) lines.push(label + ': ' + value);
     }
     const message = [
-      'Assalam o Alaikum Savera, I found Rang-e-Raah through your website and would like to order a hand-painted piece.',
-      lines.join('\n'), 'I will send reference photos here.'
+      'Assalam o Alaikum Savera, I’d like to ask about a hand-painted piece.',
+      lines.join('\n')
     ].join('\n\n');
     window.open(whatsapp + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
     track('form-submit');
@@ -122,7 +116,8 @@ for (const dialog of [viewer, menu]) {
   dialog.addEventListener('close', () => document.body.classList.remove('locked'));
   dialog.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const controls = [...dialog.querySelectorAll('a[href], button:not([disabled])')];
+    const controls = [...dialog.querySelectorAll('a[href], button:not([disabled])')]
+      .filter(control => !control.closest('[hidden]'));
     const first = controls[0];
     const last = controls.at(-1);
     if (event.shiftKey && document.activeElement === first) {
@@ -133,28 +128,64 @@ for (const dialog of [viewer, menu]) {
   });
 }
 $('#open-menu').onclick = () => openDialog(menu);
-menu.addEventListener('click', event => { if (event.target.closest('a')) menu.close(); });
+menu.addEventListener('click', event => {
+  if (!event.target.closest('a')) return;
+  menu.close();
+  document.body.classList.remove('locked');
+});
 matchMedia('(min-width:960px)').addEventListener('change', event => {
   if (event.matches && menu.open) menu.close();
 });
 function showPiece(index) {
   currentIndex = (index + activePieces.length) % activePieces.length;
   const piece = activePieces[currentIndex];
-  $('#full-image').replaceChildren(photograph(piece, '(min-width: 960px) 900px, 90vw'));
-  $('#piece-title').textContent = piece.title;
-  $('#piece-tags').textContent = piece.tags.map(tag => tagLabels[tag]).join(' · ');
-  $('#counter').textContent = (currentIndex + 1) + ' / ' + activePieces.length;
-  const message = 'Assalam o Alaikum Savera, I saw "' + piece.title + '" on your website and would like something similar.';
-  viewer.querySelector('[data-track]').href = whatsapp + '?text=' + encodeURIComponent(message);
+  const full = photograph(piece, '(min-width: 960px) 900px, 90vw');
+  full.loading = 'eager';
+  $('#full-image').replaceChildren(full);
+  $('#image-caption').textContent = activePieces.length > 1 ? piece.title : '';
+  $('#counter').textContent = activePieces.length > 1 ? (currentIndex + 1) + ' / ' + activePieces.length : '';
+  $('#original-image').href = imageUrl(piece.slug, manifest[piece.slug].widths.at(-1));
+  Array.from($('#viewer-thumbs').children).forEach((thumb, index) => {
+    if (index === currentIndex) thumb.setAttribute('aria-current', 'true');
+    else thumb.removeAttribute('aria-current');
+  });
+}
+function openProject(pieces) {
+  activePieces = pieces;
+  const cover = pieces[0];
+  const title = cover.projectTitle || cover.title;
+  const multiple = pieces.length > 1;
+  $('#piece-title').textContent = title;
+  $('#project-note').textContent = cover.projectNote || '';
+  $('.stage').classList.toggle('single-image', !multiple);
+  $('#prev').hidden = $('#next').hidden = !multiple;
+  const thumbs = $('#viewer-thumbs');
+  thumbs.hidden = !multiple;
+  thumbs.replaceChildren(...(multiple ? pieces.map((piece, index) => {
+    const button = element('button', '', 'viewer-thumb');
+    button.setAttribute('aria-label', 'Show ' + piece.title);
+    const image = photograph(piece, '72px');
+    image.alt = '';
+    button.append(image);
+    button.onclick = () => showPiece(index);
+    return button;
+  }) : []));
+  const ask = viewer.querySelector('[data-track]');
+  ask.hidden = !['dupattas', 'suits'].includes(cover.category);
+  const message = 'Assalam o Alaikum Savera, I saw "' + title + '" on your website and would like to ask about a similar piece.';
+  ask.href = whatsapp + '?text=' + encodeURIComponent(message);
+  showPiece(0);
+  openDialog(viewer);
 }
 $('#prev').onclick = () => showPiece(currentIndex - 1);
 $('#next').onclick = () => showPiece(currentIndex + 1);
 viewer.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft') showPiece(currentIndex - 1);
-  if (event.key === 'ArrowRight') showPiece(currentIndex + 1);
+  if (activePieces.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  showPiece(currentIndex + (event.key === 'ArrowLeft' ? -1 : 1));
 });
 viewer.addEventListener('click', event => {
-  if (!event.target.closest('img,button,a,.viewer-caption,#counter')) viewer.close();
+  if (!event.target.closest('img,button,a,.viewer-caption,#counter,#viewer-thumbs')) viewer.close();
 });
 let touchStart;
 const stage = $('.stage');
@@ -162,7 +193,7 @@ stage.addEventListener('touchstart', event => {
   touchStart = event.touches.length === 1 ? event.touches[0] : null;
 }, { passive: true });
 stage.addEventListener('touchend', event => {
-  if (!touchStart) return;
+  if (!touchStart || activePieces.length < 2) return;
   const end = event.changedTouches[0];
   const dx = end.clientX - touchStart.clientX;
   if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - touchStart.clientY)) {
@@ -180,46 +211,50 @@ function collection(id, category, pieces) {
   chips.setAttribute('role', 'group');
   chips.setAttribute('aria-label', 'Filter ' + category.label);
   const grid = element('div', '', 'gallery');
-  const more = element('button', 'Show more', 'more');
-  let filter = 'all';
-  let limit = 9;
-  function render(animate = false) {
-    const matches = pieces.filter(piece => filter === 'all' || piece.tags.includes(filter));
-    const visible = matches.slice(0, limit);
-    const tiles = visible.map((piece, index) => {
-      const tile = element('button', '', 'tile');
-      const frame = element('span', '', 'frame');
-      frame.append(photograph(piece, '(min-width: 650px) 36vw, 44vw'));
-      tile.append(frame, element('span', piece.title, 'caption'));
-      tile.onclick = () => {
-        activePieces = visible;
-        showPiece(index);
-        openDialog(viewer);
-      };
-      return tile;
-    });
-    grid.replaceChildren(...tiles);
-    if (animate) tiles.forEach(tile => tile.classList.add('reveal'));
-    more.hidden = matches.length <= limit;
-    for (const button of chips.children) button.setAttribute('aria-pressed', button.value === filter);
+  const projects = new Map();
+  for (const piece of pieces) {
+    const key = piece.project || piece.slug;
+    if (!projects.has(key)) projects.set(key, []);
+    projects.get(key).push(piece);
   }
-  if (pieces.length >= 6) {
-    const tags = Object.keys(tagLabels).filter(tag => pieces.some(piece => piece.tags.includes(tag)));
+  const cards = Array.from(projects.values(), project => {
+    const cover = project[0];
+    const card = element('button', '', 'tile');
+    const isSuit = cover.category === 'suits';
+    if (isSuit && !grid.querySelector('#suits')) card.id = 'suits';
+    const frame = element('span', '', 'frame');
+    const sizes = '(min-width: 960px) 29vw, (min-width: 650px) 28vw, 44vw';
+    const image = photograph(cover, sizes);
+    image.alt = '';
+    frame.append(image);
+    if (id === 'digital-prints') {
+      frame.classList.add('print-frame');
+      const detail = photograph(cover, sizes, '50% 74%');
+      detail.alt = '';
+      frame.append(detail);
+    }
+    if (project.length > 1) frame.append(element('span', project.length + ' views', 'view-count'));
+    card.append(frame, element('span', cover.projectTitle || cover.title, 'caption'));
+    card.onclick = () => openProject(project);
+    grid.append(card);
+    const tags = project.flatMap(piece => piece.tags);
+    if (isSuit) tags.push('suits');
+    return { card, tags };
+  });
+  const tags = Object.keys(tagLabels).filter(tag => cards.some(project => project.tags.includes(tag)));
+  if (projects.size >= 6 && tags.length > 1) {
     for (const tag of ['all', ...tags]) {
       const button = element('button', tagLabels[tag] || 'All');
-      button.value = tag;
-      button.onclick = () => { filter = tag; limit = 9; render(true); };
+      button.setAttribute('aria-pressed', String(tag === 'all'));
+      button.onclick = () => {
+        for (const chip of chips.children) chip.setAttribute('aria-pressed', String(chip === button));
+        for (const { card, tags } of cards) card.hidden = tag !== 'all' && !tags.includes(tag);
+        window.ScrollTrigger?.refresh(true);
+      };
       chips.append(button);
     }
   } else chips.hidden = true;
-  more.onclick = () => {
-    const firstNew = limit;
-    limit += 9;
-    render(true);
-    grid.children[firstNew]?.focus();
-  };
-  section.append(head, chips, grid, more);
-  render();
+  section.append(head, chips, grid);
   return section;
 }
 function renderStudio(bySlug, media) {
@@ -236,10 +271,10 @@ function renderStudio(bySlug, media) {
     $('#inscriptions').append(figure);
   }
   const steps = [
-    ['Sketch and layout', 'red-hibiscus-ivory', '20% 65%'],
-    ['Painting', 'hibiscus-teal-cream', '68% 71%'],
+    ['Floral layout', 'red-hibiscus-ivory', '20% 65%'],
+    ['Painted petals', 'hibiscus-teal-cream', '68% 71%'],
     ['Gold outlining', 'painted-roses-ivory', '40% 75%'],
-    ['Pearls and finishing', 'maroon-blossoms-ivory', '65% 80%']
+    ['Pearl and fringe details', 'maroon-blossoms-ivory', '65% 80%']
   ];
   steps.forEach(([label, slug, focus], index) => {
     const item = element('li');
@@ -275,34 +310,47 @@ async function loadCatalog() {
   }));
   manifest = sizes;
   const active = catalog.pieces.filter(piece => catalog.categories[piece.category]?.enabled && piece.show !== 'off');
+  const galleryPieces = active.filter(piece => piece.show === 'gallery');
   for (const [id, category] of Object.entries(catalog.categories)) {
-    const pieces = active.filter(piece => piece.category === id && piece.show === 'gallery');
+    if (id === 'suits') continue;
+    const pieces = galleryPieces.filter(piece => piece.category === id || (id === 'dupattas' && piece.category === 'suits'));
     if (!pieces.length) continue;
-    $('#collections').append(collection(id, category, pieces));
+    const target = id === 'dupattas' ? '#collections' : '#other-collections';
+    const label = id === 'dupattas' && pieces.some(piece => piece.category === 'suits')
+      ? (pieces.some(piece => piece.category === 'dupattas') ? 'Dupattas and Suits' : 'Suits')
+      : category.label;
+    $(target).append(collection(id, { label }, pieces));
     for (const nav of $$('.category-links')) {
-      const link = element('a', category.label);
+      const link = element('a', label);
       link.href = '#' + id;
       nav.append(link);
     }
   }
+  $('.work-nav').hidden = !$('.work-nav .category-links').children.length;
   // Recheck static hero visibility when the curator changes a catalog flag.
   for (const image of $$('[data-hero]')) {
     image.hidden = !active.some(piece => piece.slug === image.dataset.hero && piece.show === 'gallery');
   }
   renderStudio(new Map(active.map(piece => [piece.slug, piece])), media);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.classList.add('reveal');
-        observer.unobserve(entry.target);
-      }
-    });
-    $$('.collection-head,.about,#steps li').forEach(node => observer.observe(node));
-  }
   // The browser may have attempted a deep link before its gallery existed.
   if (location.hash && catalog.categories[location.hash.slice(1)]) {
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }
+}
+function setupScrollFades() {
+  const { gsap, ScrollTrigger } = window;
+  if (!gsap || !ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const targets = $$('.collection-head, .gallery, #inscriptions figure, #steps li, #about > *, #order form');
+    for (const target of targets) {
+      if (target.getBoundingClientRect().top < innerHeight) continue;
+      gsap.from(target, {
+        opacity: 0.18, y: 14, duration: 0.55, ease: 'power2.out', immediateRender: false,
+        scrollTrigger: { trigger: target, start: 'top bottom', once: true }
+      });
+    }
+  });
 }
 function setupMobileBar() {
   const bar = $('.mobile-bar');
@@ -325,6 +373,6 @@ function setupMobileBar() {
 fillBusinessDetails();
 setupOrder();
 setupMobileBar();
-loadCatalog().catch(() => {
+loadCatalog().then(setupScrollFades).catch(() => {
   $('#collections').append(element('p', 'The gallery could not load. Refresh the page or message me on WhatsApp.'));
 });

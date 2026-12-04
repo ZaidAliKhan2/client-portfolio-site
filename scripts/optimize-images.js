@@ -43,7 +43,7 @@ function updateHeroHtml(html, catalog, manifest) {
     return piece?.show === 'gallery' && catalog.categories[piece.category]?.enabled && manifest[slug];
   }
 
-  html = html.replace(/<img\b[^>]*\bdata-hero="([^"]+)"[^>]*>/gi, (tag, slug) => {
+  return html.replace(/<img\b[^>]*\bdata-hero="([^"]+)"[^>]*>/gi, (tag, slug) => {
     const cleanTag = tag.replace(/\s+hidden(?=\s|>)/i, '');
     if (!visible(slug)) {
       return setAttribute(setAttribute(cleanTag, 'src', null), 'srcset', null).replace(/>$/, ' hidden>');
@@ -61,16 +61,26 @@ function updateHeroHtml(html, catalog, manifest) {
     return Object.entries(attributes).reduce((result, [name, value]) => setAttribute(result, name, value), cleanTag);
   });
 
-  // Keep the deployment origin already configured in the document.
-  return html.replace(/<meta\b[^>]*(?:property="og:image"|name="twitter:image")[^>]*>/gi, tag => {
-    const item = manifest[heroSlug];
-    if (!visible(heroSlug) || !item) return setAttribute(tag, 'content', '');
-    const candidate = item.widths.includes(1200) ? 1200 : item.w;
-    const filename = heroSlug + '-' + candidate + '.webp';
-    const previous = tag.match(/\bcontent="([^"]*)"/i)?.[1] || '';
-    const prefix = previous.includes('assets/img/') ? previous.split('assets/img/')[0] : '';
-    return setAttribute(tag, 'content', prefix + 'assets/img/' + filename);
-  });
+}
+
+function updateSharingMetadata(html, configured, hero) {
+  const tags = /[ \t]*<(?:link rel="canonical"|meta property="og:(?:url|image)"|meta name="twitter:image")[^>]*>\r?\n/gi;
+  const clean = html.replace(tags, '');
+  if (!configured || configured.startsWith('[CONFIRM:')) return clean;
+  const origin = new URL(configured.endsWith('/') ? configured : configured + '/');
+  if (!['https:', 'http:'].includes(origin.protocol)) throw new Error('Use a full website URL.');
+  const url = escapeAttribute(origin.href);
+  const metadata = [
+    '<link rel="canonical" href="' + url + '">',
+    '<meta property="og:url" content="' + url + '">'
+  ];
+  if (hero) {
+    const width = hero.widths.includes(1200) ? 1200 : hero.w;
+    const image = escapeAttribute(new URL('assets/img/' + heroSlug + '-' + width + '.webp', origin).href);
+    metadata.push('<meta property="og:image" content="' + image + '">',
+      '<meta name="twitter:image" content="' + image + '">');
+  }
+  return clean.replace('</head>', '  ' + metadata.join('\n  ') + '\n</head>');
 }
 
 async function plan(catalog) {
@@ -136,16 +146,7 @@ async function optimize() {
       let after = updateHeroHtml(before, catalog, manifest);
       if (await exists(contentFile)) {
         require('node:vm').runInNewContext(await fs.readFile(contentFile, 'utf8'), settings);
-        const configured = settings.window.CONTENT.canonical;
-        const base = configured.startsWith('[CONFIRM:') ? 'https://example.invalid/' : configured;
-        const origin = new URL(base.endsWith('/') ? base : base + '/');
-        if (!['https:', 'http:'].includes(origin.protocol)) throw new Error('Use a full website URL.');
-        after = after.replace(/<link rel="canonical"[^>]*>/i, tag => setAttribute(tag, 'href', origin.href))
-          .replace(/<meta property="og:url"[^>]*>/i, tag => setAttribute(tag, 'content', origin.href))
-          .replace(/<meta (?:property="og:image"|name="twitter:image")[^>]*>/gi, tag => {
-            const file = tag.match(/assets\/img\/[^"]+/)?.[0];
-            return file ? setAttribute(tag, 'content', new URL(file, origin).href) : tag;
-          });
+        after = updateSharingMetadata(after, settings.window.CONTENT.canonical, manifest[heroSlug]);
       }
       if (before !== after) await fs.writeFile(index, after);
     }

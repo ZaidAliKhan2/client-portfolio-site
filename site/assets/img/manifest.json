@@ -17,6 +17,15 @@
     "w": 960,
     "h": 1280
   },
+  "bridal-red-drape": {
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 1280
+  },
   "baat-pakki-blush": {
     "widths": [
       480,
@@ -71,7 +80,79 @@
     "w": 960,
     "h": 1280
   },
+  "red-gold-border": {
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 1280
+  },
+  "red-script-closeup": {
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 1280
+  },
+  "red-pearl-motif": {
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 1280
+  },
+  "baat-pakki-fuchsia": {
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 1280
+  },
   "gold-script-blush": {
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 1280
+  },
+  "hibiscus-ivory-flat": {
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 1280
+  },
+  "hibiscus-folded-detail": {
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 1280
+  },
+  "muted-floral-drape": {
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 1280
+  },
+  "magenta-rose-organza": {
     "widths": [
       480,
       800,
@@ -98,7 +179,110 @@
     "w": 900,
     "h": 1600
   },
+  "print-navy-stripes": {
+    "widths": [
+      254
+    ],
+    "w": 254,
+    "h": 1280
+  },
+  "print-mustard-floral": {
+    "widths": [
+      254
+    ],
+    "w": 254,
+    "h": 1280
+  },
+  "print-plum-borders": {
+    "widths": [
+      254
+    ],
+    "w": 254,
+    "h": 1280
+  },
+  "print-berry-borders": {
+    "widths": [
+      254
+    ],
+    "w": 254,
+    "h": 1280
+  },
+  "print-ivory-floral": {
+    "widths": [
+      226
+    ],
+    "w": 226,
+    "h": 1280
+  },
+  "print-olive-stripes": {
+    "widths": [
+      381
+    ],
+    "w": 381,
+    "h": 1280
+  },
+  "print-midnight-geometric": {
+    "widths": [
+      254
+    ],
+    "w": 254,
+    "h": 1280
+  },
+  "print-emerald-geometric": {
+    "widths": [
+      254
+    ],
+    "w": 254,
+    "h": 1280
+  },
+  "print-peach-repeat": {
+    "widths": [
+      254
+    ],
+    "w": 254,
+    "h": 1280
+  },
+  "bag-kite-front-detail": {
+    "widths": [
+      480,
+      591
+    ],
+    "w": 591,
+    "h": 798
+  },
+  "bag-kite-back-detail": {
+    "widths": [
+      480,
+      591
+    ],
+    "w": 591,
+    "h": 780
+  },
   "bag-kite-tote": {
+    "widths": [
+      480,
+      591
+    ],
+    "w": 591,
+    "h": 778
+  },
+  "bag-kite-back": {
+    "widths": [
+      480,
+      591
+    ],
+    "w": 591,
+    "h": 778
+  },
+  "bag-denim-cartoons": {
+    "widths": [
+      480,
+      591
+    ],
+    "w": 591,
+    "h": 784
+  },
+  "bag-denim-tv": {
     "widths": [
       480,
       591
@@ -112,15 +296,7 @@
       524
     ],
     "w": 524,
-    "h": 659
-  },
-  "bag-denim-tv": {
-    "widths": [
-      480,
-      591
-    ],
-    "w": 591,
-    "h": 780
+    "h": 675
   },
   "painting-flamingo": {
     "widths": [
@@ -128,7 +304,7 @@
       524
     ],
     "w": 524,
-    "h": 659
+    "h": 675
   },
   "painting-plate": {
     "widths": [
@@ -136,7 +312,7 @@
       524
     ],
     "w": 524,
-    "h": 659
+    "h": 675
   },
   "painting-tree-sea": {
     "widths": [
@@ -144,14 +320,45 @@
       524
     ],
     "w": 524,
-    "h": 659
+    "h": 675
   },
-  "bag-kite-back": {
+  "painting-candle": {
     "widths": [
       480,
-      591
+      524
     ],
-    "w": 591,
-    "h": 784
+    "w": 524,
+    "h": 675
+  },
+  "sharara-set": {
+    "widths": [
+      480,
+      800,
+      900
+    ],
+    "w": 900,
+    "h": 1600
+  },
+  "reference-denim-dragon-full": {
+    "widths": [
+      444
+    ],
+    "w": 444,
+    "h": 588
+  },
+  "reference-denim-dragon-detail": {
+    "widths": [
+      448
+    ],
+    "w": 448,
+    "h": 570
+  },
+  "reference-denim-comic": {
+    "widths": [
+      480,
+      484
+    ],
+    "w": 484,
+    "h": 692
   }
 }
